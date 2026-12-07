@@ -175,7 +175,7 @@ class MainActivity : FlutterActivity() {
     private fun recordAssistantLaunch(intent: Intent?) {
         val action = intent?.action ?: return
         val isAssistantLaunch = action == Intent.ACTION_ASSIST ||
-            action == Intent.ACTION_VOICE_ASSIST ||
+            action == "android.intent.action.VOICE_ASSIST" ||
             intent.getBooleanExtra(ASSISTANT_LAUNCH_EXTRA, false) ||
             intent.getStringExtra(ASSISTANT_LAUNCH_EXTRA) == "true"
         if (!isAssistantLaunch) return
